@@ -1,0 +1,26 @@
+# Prevent directory browsing
+Options -Indexes
+
+# Block access to temporary or hidden files
+<FilesMatch "(^\.|\.tmp$|\.lock$|\.log$)">
+    Require all denied
+</FilesMatch>
+
+# Serve .xml.gz as raw gzip without LiteSpeed/Apache double-compressing it
+<FilesMatch "\.xml\.gz$">
+    ForceType application/gzip
+    SetEnv no-gzip 1
+    Header unset Content-Encoding
+    Header set Cache-Control "public, max-age=3600"
+</FilesMatch>
+
+# Serve uncompressed guide.xml cleanly
+<FilesMatch "\.xml$">
+    ForceType "application/xml; charset=UTF-8"
+    Header set Cache-Control "public, max-age=3600"
+</FilesMatch>
+
+<FilesMatch "^status\.json$">
+    ForceType "application/json; charset=UTF-8"
+    Header set Cache-Control "no-cache"
+</FilesMatch>
