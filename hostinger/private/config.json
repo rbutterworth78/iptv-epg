@@ -1,7 +1,7 @@
 {
   "generator_name": "iptv-epg-compiler-php",
-  "generator_url": "https://yourdomain.com/epg/",
-  "base_url": "https://yourdomain.com/epg",
+  "generator_url": "https://mrpi.es/epg/",
+  "base_url": "https://mrpi.es/epg",
   "sources": [
     {
       "id": "ca",

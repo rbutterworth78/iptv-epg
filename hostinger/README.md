@@ -14,9 +14,9 @@ Runs 100% on your own Hostinger shared hosting account and domain—**no GitHub 
 In **hPanel → Advanced → Cron Jobs** (or **Files → File Manager**), note your Linux username (it usually looks like `u123456789`). Your paths will look like:
 
 * **Private folder (outside web root):** `/home/u123456789/iptv-epg`
-* **Public web folder:** `/home/u123456789/domains/yourdomain.com/public_html/epg`
+* **Public web folder:** `/home/u123456789/domains/mrpi.es/public_html/epg`
 
-*(Replace `u123456789` and `yourdomain.com` with your actual Hostinger username and domain.)*
+*(Replace `u123456789` with your actual Hostinger username.)*
 
 ---
 
@@ -24,10 +24,9 @@ In **hPanel → Advanced → Cron Jobs** (or **Files → File Manager**), note y
 
 1. Outside `public_html` (in your home directory `/home/u123456789/`), create a folder named **`iptv-epg`** and upload:
    * `private/build_epg.php` → `/home/u123456789/iptv-epg/build_epg.php`
-   * `private/config.json` → `/home/u123456789/iptv-epg/config.json`
-2. Open `config.json` in File Manager and replace `https://yourdomain.com/epg` with your actual domain URL.
-3. Inside `public_html/`, create a folder named **`epg`** (`domains/yourdomain.com/public_html/epg/`) and upload:
-   * `public/.htaccess` → `/home/u123456789/domains/yourdomain.com/public_html/epg/.htaccess`
+   * `private/config.json` → `/home/u123456789/iptv-epg/config.json` *(already pre-configured for `https://mrpi.es/epg`)*
+2. Inside `public_html/`, create a folder named **`epg`** (`domains/mrpi.es/public_html/epg/`) and upload:
+   * `public/.htaccess` → `/home/u123456789/domains/mrpi.es/public_html/epg/.htaccess`
 
 ---
 
@@ -35,10 +34,10 @@ In **hPanel → Advanced → Cron Jobs** (or **Files → File Manager**), note y
 
 1. Go to **hPanel → Advanced → Cron Jobs**.
 2. Choose **Type: Custom**.
-3. Paste this command (replacing `u123456789` and `yourdomain.com`):
+3. Paste this command (replacing `u123456789` with your Hostinger username):
 
 ```bash
-/usr/bin/php /home/u123456789/iptv-epg/build_epg.php --config=/home/u123456789/iptv-epg/config.json --cache-dir=/home/u123456789/iptv-epg/cache --out-dir=/home/u123456789/domains/yourdomain.com/public_html/epg --base-url=https://yourdomain.com/epg >> /home/u123456789/iptv-epg/cron.log 2>&1
+/usr/bin/php /home/u123456789/iptv-epg/build_epg.php --config=/home/u123456789/iptv-epg/config.json --cache-dir=/home/u123456789/iptv-epg/cache --out-dir=/home/u123456789/domains/mrpi.es/public_html/epg --base-url=https://mrpi.es/epg >> /home/u123456789/iptv-epg/cron.log 2>&1
 ```
 
 4. Set the schedule to **Twice a day (every 12 hours)**:
@@ -63,11 +62,11 @@ In **hPanel → Advanced → Cron Jobs** (or **Files → File Manager**), note y
 Once the first run finishes, your live endpoints are:
 
 * **Recommended — Compressed (`.xml.gz`):**
-  `https://yourdomain.com/epg/guide.xml.gz`
+  `https://mrpi.es/epg/guide.xml.gz`
 * **Fallback — Uncompressed (`.xml`):**
-  `https://yourdomain.com/epg/guide.xml`
+  `https://mrpi.es/epg/guide.xml`
 * **Live Status Dashboard:**
-  `https://yourdomain.com/epg/`
+  `https://mrpi.es/epg/`
 
 ## Reliability Built In
 * **Atomic swaps:** Files are written to `.tmp`, XML-validated, and atomically renamed into place—players never receive a half-written file.
