@@ -1,0 +1,37 @@
+{
+  "generator_name": "iptv-epg-compiler",
+  "generator_url": "https://github.com/rbutterworth78/iptv-epg",
+  "sources": [
+    {
+      "id": "ca",
+      "name": "Canada",
+      "url": "https://iptv-epg.org/files/epg-ca.xml"
+    },
+    {
+      "id": "us",
+      "name": "United States",
+      "url": "https://iptv-epg.org/files/epg-us.xml"
+    },
+    {
+      "id": "uk",
+      "name": "United Kingdom",
+      "url": "https://iptv-epg.org/files/epg-uk.xml"
+    }
+  ],
+  "fetch": {
+    "timeout_seconds": 120,
+    "max_retries": 3,
+    "retry_backoff_seconds": 5,
+    "user_agent": "Mozilla/5.0 (compatible; iptv-epg-compiler/1.0; +https://github.com/rbutterworth78/iptv-epg)"
+  },
+  "merge": {
+    "retain_past_hours": 24
+  },
+  "validation": {
+    "min_sources_ok": 1,
+    "min_channels": 100,
+    "min_programmes": 1000,
+    "min_future_hours": 24,
+    "max_channel_drop_ratio": 0.5
+  }
+}
